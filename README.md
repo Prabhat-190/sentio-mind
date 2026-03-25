@@ -1,6 +1,5 @@
 # 📊 Classroom Engagement Heatmap & Group Analysis
 
-**Sentio Mind · POC Assignment · Project 3**
 
 ---
 
