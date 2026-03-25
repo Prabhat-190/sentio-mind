@@ -1,1 +1,146 @@
-Classroom Engagement Heatmap & Group AnalysisSentio Mind · POC Assignment · Project 3Name: Prabhat KumarRoll Number: 23MA10046GitHub: https://github.com/Prabhat-190/sentio-mindBranch: Prabhat_23MA10046Project OverviewThis project implements a classroom-wide engagement tracking system. While Sentio Mind typically tracks individuals, this solution provides a "macro" view of the room, identifying collective attention peaks, disengaged zones, and overall session trends.Technical ImplementationScoring LogicFor every face detected within a 6-second window, the engagement is calculated as:$$face\_engagement = (forward\_gaze \times 40) + (eye\_openness \times 0.25) + (head\_pose \times 0.35)$$Forward Gaze: Binary (1.0 for "forward", 0.25 otherwise).Eye Openness: 0–100 scale derived from Face Mesh landmarks.Head Pose: 1.0 for camera-facing, 0.3 otherwise.Spatial MappingThe classroom is divided into a 4-row × 6-column grid. Faces are assigned to zones based on their normalized coordinates:zone_col = int((x / width) * 6)zone_row = int((y / height) * 4)zone_id = f"R{row+1}C{column+1}"DeliverablesFileDescriptionsolution.pyThe core processing engine using MediaPipe and OpenCV.engagement_report.htmlOffline dashboard featuring a timeline, spatial heatmap, and evidence thumbnails.engagement_output.jsonStructured data output for 7,000+ frames of analysis.demo.mp4A 2-minute walkthrough showing the code execution and final dashboard.Final Submission Steps for Prabhat:Create the File: In your GitHub repo, click Add file > Create new file, name it README.md, and paste the content above.Commit: Click "Commit changes" to save it to your Prabhat_23MA10046 branch.The Form: Use these exact details for your Google Form:GitHub Link: https://github.com/Prabhat-190/sentio-mind/tree/Prabhat_23MA10046Branch: Prabhat_23MA10046
+# 📊 Classroom Engagement Heatmap & Group Analysis
+
+**Sentio Mind · POC Assignment · Project 3**
+
+---
+
+## 👤 Candidate Details
+
+* **Name:** Prabhat Kumar
+* **Roll Number:** 23MA10046
+* **GitHub Repo:** https://github.com/Prabhat-190/sentio-mind
+* **Branch:** Prabhat_23MA10046
+
+---
+
+## 🧠 Project Overview
+
+This project builds a **classroom-level engagement analytics system** using computer vision.
+
+While Sentio Mind focuses on individual tracking, this solution provides a **macro-level understanding of the entire classroom**, including:
+
+* 📈 Engagement trends over time
+* 🔥 Spatial heatmap of attention across seats
+* ⚠️ Identification of low-engagement windows
+* 👁️ Gaze behavior distribution
+
+---
+
+## ⚙️ Technical Approach
+
+### 🎯 Engagement Scoring
+
+For each detected face within a 6-second window:
+
+[
+\text{Engagement Score} = (forward_gaze \times 40) + (eye_openness \times 0.25) + (head_pose \times 35)
+]
+
+**Components:**
+
+* **Forward Gaze:**
+
+  * 1.0 → looking forward
+  * 0.25 → otherwise
+
+* **Eye Openness:**
+
+  * Scaled between 0–100 using facial landmarks
+
+* **Head Pose:**
+
+  * 1.0 → facing camera
+  * 0.3 → otherwise
+
+---
+
+### 🗺️ Spatial Mapping
+
+The classroom is divided into a **4 × 6 grid**.
+
+Each detected face is mapped to a zone:
+
+```
+zone_col = int((x / frame_width) * 6)
+zone_row = int((y / frame_height) * 4)
+zone_id  = f"R{row+1}C{col+1}"
+```
+
+This enables:
+
+* Seat-wise engagement tracking
+* Identification of consistently disengaged zones
+
+---
+
+## 📦 Deliverables
+
+| File                     | Description                                                     |
+| ------------------------ | --------------------------------------------------------------- |
+| `solution.py`            | Core processing pipeline using OpenCV & MediaPipe               |
+| `engagement_output.json` | Structured analytics output (time-series + heatmap + gaze data) |
+| `engagement_report.html` | Offline dashboard with charts, heatmap, and evidence            |
+| `demo.mp4`               | < 2 min demo showing execution and outputs                      |
+
+---
+
+## 🚀 How to Run
+
+```bash
+pip install opencv-python mediapipe numpy pillow
+python3 solution.py
+```
+
+Ensure the video file is present:
+
+```
+video_sample_1.mov
+```
+
+---
+
+## 📊 Output Features
+
+* 📈 **Time-series engagement graph** (every 6 seconds)
+* 🔥 **4×6 spatial heatmap**
+* 📉 **Worst 3 engagement windows** with visual evidence
+* 👁️ **Gaze distribution analysis**
+
+---
+
+## 🎥 Demo
+
+The demo video (`demo.mp4`) demonstrates:
+
+* Script execution
+* Generated JSON output
+* Interactive HTML dashboard
+
+---
+
+## 🔗 Submission Details
+
+* **Repository:** https://github.com/Prabhat-190/sentio-mind
+* **Branch:** Prabhat_23MA10046
+* **Submission Method:** Pull Request
+
+---
+
+## 💡 Notes
+
+* Fully offline solution (no CDN dependencies)
+* Compatible with Python 3.9+
+* Designed for scalability across long classroom sessions
+
+---
+
+## ✅ Status
+
+✔️ End-to-end pipeline implemented
+✔️ JSON schema compliant
+✔️ Visualization dashboard working
+✔️ Demo recorded
+
+---
+
+> 🚀 This project demonstrates applied computer vision for real-world classroom analytics using scalable and interpretable methods.
